@@ -14,7 +14,7 @@ td.l,th.l{text-align:left}tr:last-child td{border-bottom:0}td.p,th.p{position:st
 .dis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px;margin:0 0 6px}.dis div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 8px;font-size:14px}.dis b{font-size:15px}
 .W{color:var(--pos)}.L{color:var(--neg)}.lv{display:block;font-size:12px;color:var(--acc);margin-top:2px;white-space:nowrap}.lv[hidden]{display:none}.lv .ok{color:var(--pos)}.lv .no{color:var(--neg)}tr.live td.p{box-shadow:inset 3px 0 0 var(--acc)}.foot{color:var(--mut);font-size:13px;margin-top:24px;max-width:80ch;padding-left:8px}@media(max-width:600px){.page{padding:12px 10px 32px}th,td{padding:5px 6px}.m{min-width:104px}}</style></head><body><div class="page">
 <h1>🏀 Player props, NBA</h1>
-<p class='lead'>Model probability of the over at the most-booked line, next to the no-vig median of sportsbook quotes. Frozen prospective model v1: participation, minutes, hierarchical production rates, flexible dispersion. Research display only, not wagering advice. Rendered 2026-12-20 14:40 ET.</p>
+<p class='lead'>Model probability of the over at the most-booked line, next to the no-vig median of sportsbook quotes. Frozen prospective model v1: participation, minutes, hierarchical production rates, flexible dispersion. Research display only, not wagering advice. Rendered 2026-12-20 14:56 ET.</p>
 <h2>Tonight, 2026-12-20: preview at the 14:40 ET lines</h2>
 <div class='jump'><a href='#g329568'>15:00 · Washington Wizards at Brooklyn Nets</a><a href='#g329569'>15:30 · Houston Rockets at Toronto Raptors</a><a href='#g329570'>16:00 · Phoenix Suns at Memphis Grizzlies</a><a href='#g329571'>18:00 · Utah Jazz at Cleveland Cavaliers</a><a href='#g329572'>18:00 · Sacramento Kings at Miami Heat</a><a href='#g329573'>19:00 · Oklahoma City Thunder at Atlanta Hawks</a><a href='#g329574'>19:00 · San Antonio Spurs at New Orleans Pelicans</a><a href='#g329575'>20:00 · Detroit Pistons at Boston Celtics</a><a href='#g329576'>20:00 · Golden State Warriors at Milwaukee Bucks</a><a href='#g329577'>22:00 · Indiana Pacers at Los Angeles Clippers</a></div>
 <div id='pbar' class='note' style='border-left-color:var(--pos)'>Live: checking for games in progress…</div>
@@ -249,7 +249,7 @@ tick();setInterval(tick,20000)})();</script><script>/* tpe_nba_slip_v1.js (v1, 2
    (tpe_nba_betlinks_v1.py). Each link carries ONE selection; nothing here places a bet. */
 (function(){
 if(window.__svSlip)return;window.__svSlip=1;
-var U='https://live.servevolley.com/nba_betlinks.json',KEY='sv_nba_slip',SKEY='sv_bet_state',L={},openBook='',mode='slip',pickRow=null;
+var U='https://live.servevolley.com/nba_betlinks.json',KEY='sv_nba_slip',SKEY='sv_bet_state',L={},openBook=null,firstBook='',mode='slip',pickRow=null;
 var STATES=["az","co","ct","dc","il","in","ia","ks","ky","la","me","md","ma","mi","nh","nj","ny","nc","oh","pa","tn","vt","va","wv","wy"];
 var CSS='.sb{display:block;margin:4px 0 0 auto;font:600 11px/1 inherit;color:var(--txt,#e6efe9);background:transparent;border:1px solid var(--line,#24352b);border-radius:999px;padding:5px 9px;min-height:26px;cursor:pointer;white-space:nowrap}'+
 '.sb:hover,.sb:focus-visible{border-color:var(--acc,#f0b429);outline:none}.sb.on{background:var(--pos,#6fd19d);border-color:var(--pos,#6fd19d);color:#0d1510}.sb[hidden]{display:none}'+
@@ -272,11 +272,13 @@ var CSS='.sb{display:block;margin:4px 0 0 auto;font:600 11px/1 inherit;color:var
 '#svs-dlg .bk.best{border-color:var(--acc,#f0b429)}#svs-dlg .bk small{color:var(--mut,#9aa89d);font-weight:400}#svs-dlg .num{font-variant-numeric:tabular-nums;white-space:nowrap}'+
 '#svs-dlg .go{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--txt,#e6efe9);text-decoration:none;border:1px solid var(--line,#24352b);border-radius:10px;padding:10px 12px;min-height:44px;margin:0 0 6px 14px}'+
 '#svs-dlg .go:hover,#svs-dlg .go:focus-visible,#svs-dlg .bk:hover,#svs-dlg .bk:focus-visible,#svs-dlg .x:hover,#svs-dlg .x:focus-visible{border-color:var(--acc,#f0b429);outline:none}#svs-dlg .go.went{opacity:.55}'+
-'#svs-dlg select{background:var(--card,#15211a);border:1px solid var(--line,#24352b);border-radius:6px;padding:4px 6px}#svs-dlg .clr{background:transparent;border:1px solid var(--line,#24352b);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;margin-top:12px}';
+'#svs-dlg select{background:var(--card,#15211a);border:1px solid var(--line,#24352b);border-radius:6px;padding:4px 6px}#svs-dlg .need{border:1px solid var(--acc,#f0b429);border-radius:10px;padding:10px 12px}#svs-dlg a.bk{text-decoration:none;color:inherit;box-sizing:border-box}#svs-dlg .clr{background:transparent;border:1px solid var(--line,#24352b);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;margin-top:12px}';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function host(){return document.getElementById('pane-props')||document.body}
-function state(){try{var s=localStorage.getItem(SKEY);if(s&&STATES.indexOf(s)>=0)return s}catch(e){}return'pa'}
-function url(id){return'https://api.sharpapi.io/api/v1/deeplink/'+encodeURIComponent(id)+'?state='+state()}
+function state(){try{var s=localStorage.getItem(SKEY);if(s&&STATES.indexOf(s)>=0)return s}catch(e){}return''}
+function stateSel(st){return'<select data-act="state" aria-label="Your state">'+(st?'':'<option value="" selected>Choose\u2026</option>')+STATES.map(function(s){return'<option value="'+s+'"'+(s===st?' selected':'')+'>'+s.toUpperCase()+'</option>'}).join('')+'</select>'}
+/* b = [book, name, american, decimal, odds id, direct sportsbook URL or null]: the direct URL when there is one, so a phone can hand the tap to the installed app */
+function url(b){var st=state();return b[5]?b[5].replace('{st}',st):'https://api.sharpapi.io/api/v1/deeplink/'+encodeURIComponent(b[4])+'?state='+st}
 function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]'),now=Date.now();return(Array.isArray(a)?a:[]).filter(function(x){return x&&x.k&&now-(x.t||0)<20*3600*1000})}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 function books(k,side){var e=L[k];return(e&&e[side])||[]}
@@ -338,26 +340,28 @@ function drawSlip(){
   if(a.length){
     var B={};a.forEach(function(x){books(x.k,x.s).forEach(function(b){var e=B[b[0]]||(B[b[0]]={id:b[0],n:b[1],legs:[],dec:1});e.legs.push({x:x,b:b});e.dec*=b[3]})});
     var list=Object.keys(B).map(function(k){return B[k]}).sort(function(p,q){return q.legs.length-p.legs.length||q.dec-p.dec});
-    h+='<h3>Open at a sportsbook</h3>';
+    h+='<h3>Open at a sportsbook</h3>';firstBook=list.length?list[0].id:'';
+    if(!st&&list.length)h+='<p class="need" style="margin:0 0 10px"><b>Choose your state first:</b> '+stateSel(st)+'<br><span class="mut">Sportsbooks run a separate site and app login for each state, so the links need it to open the right one.</span></p>';
     if(!list.length)h+='<p class="mut">No sportsbook is pricing these picks right now. Prices come back when the books repost the line; a game that has started is no longer offered here.</p>';
-    list.forEach(function(bk,i){var full=bk.legs.length===a.length,op=openBook===bk.id;
+    list.forEach(function(bk,i){var full=bk.legs.length===a.length,op=(openBook===null?firstBook:openBook)===bk.id;
+      if(a.length===1&&st){h+='<a class="bk'+(i===0?' best':'')+'" href="'+esc(url(bk.legs[0].b))+'" target="_blank" rel="noopener nofollow"><span><b>Open in '+esc(bk.n)+'</b> <small>'+legName(bk.legs[0].x)+'</small></span><span class="num">'+esc(bk.legs[0].b[2])+'</span></a>';return}
       h+='<button type="button" class="bk'+(i===0?' best':'')+'" data-act="book" data-b="'+esc(bk.id)+'" aria-expanded="'+op+'"><span><b>'+esc(bk.n)+'</b> <small>'+bk.legs.length+' of '+a.length+(a.length===1?' pick':' picks')+'</small></span>'+
          '<span class="num">'+(bk.legs.length>1?'$10 wins $'+(10*(bk.dec-1)).toFixed(2)+' <small>'+amer(bk.dec)+'</small>':esc(bk.legs[0].b[2]))+'</span></button>';
-      if(op){h+='<p class="mut" style="margin:0 0 8px 14px">Each link opens '+esc(bk.n)+' with that pick on its bet slip'+(full?'':'; '+esc(bk.n)+' is not pricing '+(a.length-bk.legs.length)+' of your picks at this line')+'.</p>'+
-        bk.legs.map(function(g,j){return'<a class="go" href="'+url(g.b[4])+'" data-id="'+esc(g.b[4])+'" target="_blank" rel="noopener nofollow"><span>'+(j+1)+'. '+legName(g.x)+'</span><b class="num">'+esc(g.b[2])+'</b></a>'}).join('')}});
+      if(op&&!st){h+='<p class="mut" style="margin:0 0 8px 14px">Choose your state above to get the links.</p>'}
+      else if(op){h+='<p class="mut" style="margin:0 0 8px 14px">Each link opens '+esc(bk.n)+' with that pick on its bet slip'+(full?'':'; '+esc(bk.n)+' is not pricing '+(a.length-bk.legs.length)+' of your picks at this line')+'.</p>'+
+        bk.legs.map(function(g,j){return'<a class="go" href="'+esc(url(g.b))+'" data-id="'+esc(g.b[4])+'" target="_blank" rel="noopener nofollow"><span>'+(j+1)+'. '+legName(g.x)+'</span><b class="num">'+esc(g.b[2])+'</b></a>'}).join('')}});
     if(a.length>1&&list.length)h+='<p class="mut">The combined price is each pick multiplied together, as if the picks were independent. The sportsbook sets the real parlay price, prices picks from the same game differently, and may not allow every combination. Check the slip there before you confirm.</p>';
   }
-  h+='<p class="mut">ServeVolley does not take bets. You confirm in the sportsbook, on your own account, and prices can move before you do. Model percentages are research estimates, not advice. Your state: <select data-act="state" aria-label="Your state">'+
-     STATES.map(function(s){return'<option value="'+s+'"'+(s===st?' selected':'')+'>'+s.toUpperCase()+'</option>'}).join('')+'</select> · 21+, where legal. Gambling problem? Call 1-800-GAMBLER.</p>'+
+  h+='<p class="mut">ServeVolley does not take bets. You confirm in the sportsbook, on your own account, and prices can move before you do. Model percentages are research estimates, not advice. Your state: '+stateSel(st)+' · 21+, where legal. Gambling problem? Call 1-800-GAMBLER.</p>'+
      (a.length?'<button type="button" class="clr" data-act="clear">Clear betslip</button>':'');
   box.innerHTML=h;
 }
-function openSlip(){ensure();openBook='';mode='slip';draw();var d=document.getElementById('svs-dlg');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
+function openSlip(){ensure();openBook=null;mode='slip';draw();var d=document.getElementById('svs-dlg');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
 document.addEventListener('click',function(e){
-  var t=e.target,b=t.closest&&t.closest('button.sb');if(b){toggle(b);return}
+  var t=e.target,b=t.closest&&t.closest('button.sb');if(b){var was=b.classList.contains('on');toggle(b);if(!was)openSlip();return}
   var rb=t.closest&&t.closest('button.sbp');if(rb){openPick(rb.closest('tr'));return}
   if(t.closest&&t.closest('#svs-fab')){openSlip();return}
-  var go=t.closest&&t.closest('#svs-dlg a.go');if(go){go.classList.add('went');return}
+  var go=t.closest&&t.closest('#svs-dlg a.go, #svs-dlg a.bk');if(go){go.classList.add('went');return}
   var c=t.closest&&t.closest('#svs-dlg [data-act]');if(!c||c.tagName==='SELECT')return;
   var act=c.getAttribute('data-act'),a=load(),i=+c.getAttribute('data-i'),d=document.getElementById('svs-dlg');
   if(act==='close'){d.close();return}
@@ -365,13 +369,13 @@ document.addEventListener('click',function(e){
   if(act==='pick'){var pb=null,k=c.getAttribute('data-k');document.querySelectorAll('button.sb').forEach(function(q){if(!pb&&q.getAttribute('data-sk')===k)pb=q});if(pb)toggle(pb);draw();return}
   if(act==='rm'){a.splice(i,1);save(a)}
   else if(act==='side'){if(a[i]){a[i].s=c.getAttribute('data-s');save(a)}}
-  else if(act==='book'){openBook=openBook===c.getAttribute('data-b')?'':c.getAttribute('data-b')}
+  else if(act==='book'){var cur=openBook===null?firstBook:openBook;openBook=cur===c.getAttribute('data-b')?'':c.getAttribute('data-b')}
   else if(act==='clear'){save([]);sync();d.close();return}
   sync();draw();
 });
-document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-act')==='state'&&t.closest('#svs-dlg')){try{localStorage.setItem(SKEY,t.value)}catch(x){}draw()}});
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-act')==='state'&&t.closest('#svs-dlg')){if(t.value){try{localStorage.setItem(SKEY,t.value)}catch(x){}}draw()}});
 function pull(){fetch(U+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   L=(j&&j.L&&Date.now()/1000-(j.built||0)<20*60)?j.L:{};sync();var d=document.getElementById('svs-dlg');if(d&&d.open)draw()}).catch(function(){L={};sync()})}
 ensure();sync();pull();setInterval(pull,60000);setInterval(sync,3000);
 })();
-</script><!--SVBUILT=1797795638 ARB=1797795638 BUILT=1797795638--><script>(function(){if(!/github\.io$/.test(location.hostname))return;var SVBUILT=1797795638;var b=false;function p(){if(b||document.visibilityState!=="visible")return;b=true;fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){b=false;var re=/(?:SVBUILT|BUILT|ARB)=(\d{9,})/g,m,n=0;while((m=re.exec(t)))n=Math.max(n,+m[1]);if(n>SVBUILT)location.replace(location.pathname+"?v="+n)}).catch(function(){b=false})}setInterval(p,120000);document.addEventListener("visibilitychange",p);setTimeout(p,15000)})();</script></body></html>
+</script><!--SVBUILT=1797796565 ARB=1797796565 BUILT=1797796565--><script>(function(){if(!/github\.io$/.test(location.hostname))return;var SVBUILT=1797796565;var b=false;function p(){if(b||document.visibilityState!=="visible")return;b=true;fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){b=false;var re=/(?:SVBUILT|BUILT|ARB)=(\d{9,})/g,m,n=0;while((m=re.exec(t)))n=Math.max(n,+m[1]);if(n>SVBUILT)location.replace(location.pathname+"?v="+n)}).catch(function(){b=false})}setInterval(p,120000);document.addEventListener("visibilitychange",p);setTimeout(p,15000)})();</script></body></html>
