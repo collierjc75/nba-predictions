@@ -14,7 +14,7 @@ td.l,th.l{text-align:left}tr:last-child td{border-bottom:0}td.p,th.p{position:st
 .dis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px;margin:0 0 6px}.dis div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 8px;font-size:14px}.dis b{font-size:15px}
 .W{color:var(--pos)}.L{color:var(--neg)}.lv{display:block;font-size:12px;color:var(--acc);margin-top:2px;white-space:nowrap}.lv[hidden]{display:none}.lv .ok{color:var(--pos)}.lv .no{color:var(--neg)}tr.live td.p{box-shadow:inset 3px 0 0 var(--acc)}.foot{color:var(--mut);font-size:13px;margin-top:24px;max-width:80ch;padding-left:8px}@media(max-width:600px){.page{padding:12px 10px 32px}th,td{padding:5px 6px}.m{min-width:104px}}</style></head><body><div class="page">
 <h1>🏀 Player props, NBA</h1>
-<p class='lead'>Model probability of the over at the most-booked line, next to the no-vig median of sportsbook quotes. Frozen prospective model v1: participation, minutes, hierarchical production rates, flexible dispersion. Research display only, not wagering advice. Rendered 2026-12-20 15:10 ET.</p>
+<p class='lead'>Model probability of the over at the most-booked line, next to the no-vig median of sportsbook quotes. Frozen prospective model v1: participation, minutes, hierarchical production rates, flexible dispersion. Research display only, not wagering advice. Rendered 2026-12-20 15:20 ET.</p>
 <h2>Tonight, 2026-12-20: preview at the 14:56 ET lines</h2>
 <div class='jump'><a href='#g329568'>15:00 · Washington Wizards at Brooklyn Nets</a><a href='#g329569'>15:30 · Houston Rockets at Toronto Raptors</a><a href='#g329570'>16:00 · Phoenix Suns at Memphis Grizzlies</a><a href='#g329571'>18:00 · Utah Jazz at Cleveland Cavaliers</a><a href='#g329572'>18:00 · Sacramento Kings at Miami Heat</a><a href='#g329573'>19:00 · Oklahoma City Thunder at Atlanta Hawks</a><a href='#g329574'>19:00 · San Antonio Spurs at New Orleans Pelicans</a><a href='#g329575'>20:00 · Detroit Pistons at Boston Celtics</a><a href='#g329576'>20:00 · Golden State Warriors at Milwaukee Bucks</a><a href='#g329577'>22:00 · Indiana Pacers at Los Angeles Clippers</a></div>
 <div id='pbar' class='note' style='border-left-color:var(--pos)'>Live: checking for games in progress…</div>
@@ -376,7 +376,7 @@ function drawSlip(){
 }
 function openSlip(){ensure();openBook=null;mode='slip';draw();var d=document.getElementById('svs-dlg');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
 document.addEventListener('click',function(e){
-  var t=e.target,b=t.closest&&t.closest('button.sb');if(b){var was=b.classList.contains('on');toggle(b);if(!was)openSlip();return}
+  var t=e.target,b=t.closest&&t.closest('button.sb');if(b){toggle(b);return}
   var rb=t.closest&&t.closest('button.sbp');if(rb){openPick(rb.closest('tr'));return}
   if(t.closest&&t.closest('#svs-fab')){openSlip();return}
   var go=t.closest&&t.closest('#svs-dlg a.go, #svs-dlg a.bk');if(go){go.classList.add('went');return}
@@ -396,4 +396,4 @@ function pull(){fetch(U+'?t='+Date.now(),{cache:'no-store'}).then(function(r){re
   L=(j&&j.L&&Date.now()/1000-(j.built||0)<20*60)?j.L:{};sync();var d=document.getElementById('svs-dlg');if(d&&d.open)draw()}).catch(function(){L={};sync()})}
 ensure();sync();pull();setInterval(pull,60000);setInterval(sync,3000);
 })();
-</script><!--SVBUILT=1797797455 ARB=1797797455 BUILT=1797797455--><script>(function(){if(!/github\.io$/.test(location.hostname))return;var SVBUILT=1797797455;var b=false;function p(){if(b||document.visibilityState!=="visible")return;b=true;fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){b=false;var re=/(?:SVBUILT|BUILT|ARB)=(\d{9,})/g,m,n=0;while((m=re.exec(t)))n=Math.max(n,+m[1]);if(n>SVBUILT)location.replace(location.pathname+"?v="+n)}).catch(function(){b=false})}setInterval(p,120000);document.addEventListener("visibilitychange",p);setTimeout(p,15000)})();</script></body></html>
+</script><!--SVBUILT=1797798016 ARB=1797798016 BUILT=1797798016--><script>(function(){if(!/github\.io$/.test(location.hostname))return;var SVBUILT=1797798016;var b=false;function p(){if(b||document.visibilityState!=="visible")return;b=true;fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){b=false;var re=/(?:SVBUILT|BUILT|ARB)=(\d{9,})/g,m,n=0;while((m=re.exec(t)))n=Math.max(n,+m[1]);if(n>SVBUILT)location.replace(location.pathname+"?v="+n)}).catch(function(){b=false})}setInterval(p,120000);document.addEventListener("visibilitychange",p);setTimeout(p,15000)})();</script></body></html>
