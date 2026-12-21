@@ -1,6 +1,6 @@
 {
-  "name": "ServeVolley Basketball",
-  "short_name": "SV Hoops",
+  "name": "Boxscore Insider Basketball",
+  "short_name": "Boxscore",
   "description": "Pro basketball predictions and player-prop forecasts: win probability, spread and total for every game, model versus market for every prop, with live scores.",
   "start_url": "./app.html",
   "scope": "./",
