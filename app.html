@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--ink);margin:0;padding:0;font:15px/1.45 -ap
 @media(min-width:900px){.fbar,#pane-games.fpane,.ftip,.ffoot{padding-left:26px;padding-right:26px}}
 
 </style></head><body>
-<!--SVNBA_BUILT=1797873971-->
+<!--SVNBA_BUILT=1797874659-->
 <header class="fbar"><div class="nm"><img src="logo.svg" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:7px">ServeVolley <span>Basketball</span></div><div class="dt">Mon, Dec 21</div></header>
 <div class="ftip" id="ftip" hidden><span class="tx"></span><span><button type="button" class="go" hidden>Install</button> <button type="button" class="no">Not now</button></span></div>
 <main><section id="pane-games" class="fpane on" aria-label="Games"><div class="wrap"><h1>NBA predictions</h1></div>
@@ -109,10 +109,10 @@ body{background:var(--bg);color:var(--ink);margin:0;padding:0;font:15px/1.45 -ap
 <div class="g coin"><div class="k"><span>Sun 12/20</span><span>FINAL</span></div><div class="mu">Indiana Pacers 132 @ LA Clippers 124</div><div class="sc">pick: Los Angeles Clippers <span class="neg">✗</span> (50%)</div></div>
 </div></div>
 
-<div class="note">Predictions are model estimates (walk-forward 2013–2025: 65.7% straight-up, better than Elo alone on every season's log-loss). Not betting advice. <a href="about.html">How it works</a>. Data: Goalserve. Built 2026-12-21 12:26 ET. Live scores and the in-game win probability refresh every 20 s while games are in progress.</div></section>
+<div class="note">Predictions are model estimates (walk-forward 2013–2025: 65.7% straight-up, better than Elo alone on every season's log-loss). Not betting advice. <a href="about.html">How it works</a>. Data: Goalserve. Built 2026-12-21 12:37 ET. Live scores and the in-game win probability refresh every 20 s while games are in progress.</div></section>
 <section id="pane-props" class="fpane" aria-label="Player props"><div class="page"><div class='pmain'>
 <h1>NBA player props tonight</h1>
-<p class='lead'>Every player with a sportsbook line tonight. The first columns are recent history: the points total reached in 9 of the last 10 games and in all of the last 5. The columns on the right set a model's chance of the over beside the sportsbook price. Tap <b>+</b> beside any number to add it to a betslip, then open it at your sportsbook. Research display, not wagering advice. Updated Mon, Dec 21 at 12:26 PM ET.</p>
+<p class='lead'>Every player with a sportsbook line tonight. The first columns are recent history: the points total reached in 9 of the last 10 games and in all of the last 5. The columns on the right set a model's chance of the over beside the sportsbook price. Tap <b>+</b> beside any number to add it to a betslip, then open it at your sportsbook. Research display, not wagering advice. Updated Mon, Dec 21 at 12:37 PM ET.</p>
 <p class='rec'><b>Track record.</b> Over 36 settled days the sportsbooks' prices have been the more accurate of the two (log-loss 0.683 against 0.699; lower is better). Treat the model column as a second opinion, not a pick. <a href='#accuracy'>See the full record</a>.</p>
 <h2 data-day='2026-12-21'>Tonight, Mon, Dec 21 · lines as of 12:00 PM ET</h2>
 <div class='tools'><input type='search' id='pf' placeholder='Find a player' aria-label='Find a player' autocomplete='off'><span id='pfn' aria-live='polite'></span></div>
@@ -623,7 +623,7 @@ ensure();sync();pull();ev('view');setInterval(pull,60000);setInterval(sync,3000)
 </script>
 <script>
 (function(){
-  var BUILT = 1797873971, KEY = "svnba_tab", SKEY = "svnba_scroll", TABS = ["games", "props"];
+  var BUILT = 1797874659, KEY = "svnba_tab", SKEY = "svnba_scroll", TABS = ["games", "props"];
   function show(p, keep){
     document.querySelectorAll(".ftab").forEach(function(b){ var on = b.dataset.p === p; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     document.querySelectorAll(".fpane").forEach(function(x){ x.classList.toggle("on", x.id === "pane-" + p); });
