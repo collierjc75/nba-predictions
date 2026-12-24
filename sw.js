@@ -10,3 +10,12 @@ self.addEventListener('fetch', e => {
   e.respondWith(fetch(r).then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(key, cp)); } return res; })
     .catch(() => caches.match(key).then(m => m || Response.error())));
 });
+/* 2026-12-24: game-day pick alerts. The push carries no text; the message is read from the server and shown. */
+self.addEventListener('push', e => {
+  e.waitUntil(fetch('https://live.servevolley.com/nba_push_msg.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({}))
+    .then(m => self.registration.showNotification(m.title || 'NBA picks are posted', { body: m.body || 'Open Boxscore Insider Basketball for today’s games.', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'bx-picks', data: { url: m.url || 'app.html' } })));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const url = new URL((e.notification.data && e.notification.data.url) || 'app.html', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { for (const c of cs) if (c.url.split('?')[0] === url && 'focus' in c) return c.focus(); return self.clients.openWindow(url); }));
+});
